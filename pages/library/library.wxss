@@ -1,0 +1,140 @@
+.library {
+  padding-bottom: 220rpx;
+}
+
+.section {
+  width: 100%;
+  margin-bottom: 40rpx;
+}
+
+.mood-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+  margin-top: 20rpx;
+}
+
+.sound-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24rpx;
+}
+
+.sound-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border: 4rpx solid #ffc38b;
+}
+
+.sound-left {
+  display: flex;
+  align-items: center;
+  gap: 24rpx;
+}
+
+.sound-icon {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 28rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40rpx;
+}
+
+.tone-primary {
+  background: #ffdcc2;
+}
+
+.tone-tertiary {
+  background: #e3dfff;
+}
+
+.tone-error {
+  background: #ffdad6;
+}
+
+.tone-secondary {
+  background: #ffdcbf;
+}
+
+.sound-title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 600;
+  color: #161d1f;
+  line-height: 1.2;
+}
+
+.sound-en {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: #544437;
+}
+
+.play-btn {
+  width: 88rpx;
+  height: 88rpx;
+  border-radius: 50%;
+  background: #ff9f43;
+  color: #6d3a00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32rpx;
+  font-weight: 700;
+  box-shadow: 0 8rpx 20rpx rgba(255, 159, 67, 0.35);
+}
+
+.promo {
+  margin-top: 48rpx;
+  padding: 40rpx;
+  background: #ffc38b;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24rpx;
+  overflow: hidden;
+}
+
+.promo-text {
+  flex: 1;
+  z-index: 1;
+}
+
+.promo-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #7a4e21;
+  margin-bottom: 12rpx;
+}
+
+.promo-desc {
+  display: block;
+  font-size: 26rpx;
+  line-height: 1.5;
+  color: rgba(122, 78, 33, 0.9);
+}
+
+.promo-btn {
+  display: inline-flex;
+  margin-top: 24rpx;
+  padding: 16rpx 36rpx;
+  border-radius: 999rpx;
+  background: #7a4e21;
+  color: #ffc38b;
+  font-size: 26rpx;
+  font-weight: 600;
+}
+
+.promo-cat {
+  font-size: 96rpx;
+  line-height: 1;
+  opacity: 0.95;
+}

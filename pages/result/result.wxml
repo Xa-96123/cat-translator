@@ -1,0 +1,63 @@
+<view class="page page-no-tab result">
+  <view class="success-pill">
+    <text class="success-icon">✓</text>
+    <text>翻译成功！</text>
+  </view>
+
+  <view class="result-card card">
+    <view class="meow-badge">MEOW SAYS:</view>
+
+    <view class="quote-bubble">
+      <view class="ear"></view>
+      <text class="quote-zh">“{{result.zh}}”</text>
+      <text class="quote-en">({{result.en}})</text>
+    </view>
+
+    <view class="cat-stage">
+      <view class="cat-glow"></view>
+      <text class="cat-emoji">😻</text>
+    </view>
+
+    <view class="tag-row">
+      <text
+        wx:for="{{result.tags}}"
+        wx:key="*this"
+        class="chip {{index === 0 ? 'tag-main' : 'chip-muted'}}"
+      >{{item}}</text>
+    </view>
+  </view>
+
+  <view class="wave-card">
+    <view class="waves">
+      <view
+        class="bar {{playing ? 'anim' : ''}}"
+        wx:for="{{bars}}"
+        wx:key="*this"
+        style="height: {{item}}rpx; animation-delay: {{index * 0.1}}s;"
+      ></view>
+    </view>
+    <view class="hear-btn btn-press" bindtap="onPlay">
+      <view class="play-circle">{{playing && playingSource === 'meow' ? '❚❚' : '▶'}}</view>
+      <text>{{playing && playingSource === 'meow' ? '播放中…' : '听听翻译'}}</text>
+    </view>
+    <view
+      wx:if="{{result.recordPath}}"
+      class="hear-btn secondary btn-press"
+      bindtap="onPlayRecord"
+    >
+      <view class="play-circle light">{{playing && playingSource === 'record' ? '❚❚' : '▶'}}</view>
+      <text>{{playing && playingSource === 'record' ? '原声播放中…' : '回放原声'}}</text>
+    </view>
+  </view>
+
+  <view class="actions">
+    <view class="action-btn btn-press" bindtap="onShare">
+      <text class="action-icon">↗</text>
+      <text>分享</text>
+    </view>
+    <view class="action-btn btn-press" bindtap="onSave">
+      <text class="action-icon">☆</text>
+      <text>收藏到词库</text>
+    </view>
+  </view>
+</view>

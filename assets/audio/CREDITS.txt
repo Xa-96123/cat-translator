@@ -1,0 +1,11 @@
+Real cat vocalizations from CatMeows dataset (Zenodo 4008297).
+Source: https://zenodo.org/records/4008297
+License: open access for scientific research and non-commercial purposes.
+Please cite:
+Ntalampiras et al., Automatic Classification of Cat Vocalizations Emitted in Different Contexts. Animals 2019.
+Ludovico et al., CatMeows: A Publicly-Available Dataset of Cat Vocalizations. MMM 2021.
+
+Context mapping used in this app:
+F (waiting for food) -> hungry
+B (brushing) -> happy / greet / coquettish
+I (isolation) -> angry / sleepy / play / default

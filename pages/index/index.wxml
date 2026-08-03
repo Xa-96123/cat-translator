@@ -1,0 +1,62 @@
+<view class="page home">
+  <view class="status-spacer" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="topbar">
+    <view class="topbar-left">
+      <text class="topbar-icon">🐾</text>
+      <text class="topbar-title">猫语翻译器</text>
+    </view>
+    <view class="topbar-action" bindtap="onSettings">⚙️</view>
+  </view>
+
+  <view class="decor-paw">🐾</view>
+
+  <view class="hero {{recording ? '' : 'float'}}">
+    <view class="hero-ring">
+      <view class="hero-circle">
+        <text class="hero-cat">🐱</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="bubble hint-bubble">
+    <view class="bubble-tail"></view>
+    <text class="hint-text">{{hint}}</text>
+  </view>
+
+  <view class="mic-wrap">
+    <view class="mic-glow {{recording ? 'on' : ''}}"></view>
+    <view
+      class="mic-btn {{recording ? 'recording' : ''}}"
+      catchtouchstart="onRecordStart"
+      catchtouchend="onRecordEnd"
+      catchtouchcancel="onRecordEnd"
+    >
+      <text class="mic-icon">🎙️</text>
+      <text class="mic-label">{{recording ? '正在录音...' : '长按翻译'}}</text>
+    </view>
+  </view>
+
+  <view class="input-row">
+    <input
+      class="text-input"
+      placeholder="输入你想对小猫说的话..."
+      placeholder-class="placeholder"
+      value="{{inputText}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="onSend"
+    />
+    <view class="send-btn btn-press" bindtap="onSend">➤</view>
+  </view>
+
+  <view class="mood-row">
+    <view
+      class="chip chip-tertiary btn-press"
+      wx:for="{{moods}}"
+      wx:key="*this"
+      data-mood="{{item}}"
+      bindtap="onMoodTap"
+    >{{item}}</view>
+  </view>
+</view>

@@ -1,0 +1,44 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/library/library",
+    "pages/profile/profile",
+    "pages/result/result"
+  ],
+  "window": {
+    "navigationBarTitleText": "猫语翻译器",
+    "navigationBarBackgroundColor": "#f4fafd",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f4fafd",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "custom": true,
+    "color": "#544437",
+    "selectedColor": "#6d3a00",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/library/library",
+        "text": "词库"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "permission": {
+    "scope.record": {
+      "desc": "用于录制猫咪叫声并翻译成人类语言"
+    }
+  },
+  "requiredPrivateInfos": []
+}

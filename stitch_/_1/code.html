@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Cat Translator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;family=Be+Vietnam+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container": "#e8eff1",
+                    "on-primary": "#ffffff",
+                    "error-container": "#ffdad6",
+                    "surface-variant": "#dde4e6",
+                    "on-primary-fixed-variant": "#6d3a00",
+                    "on-error": "#ffffff",
+                    "on-surface-variant": "#544437",
+                    "secondary": "#815527",
+                    "surface-dim": "#d4dbdd",
+                    "on-background": "#161d1f",
+                    "primary-fixed-dim": "#ffb77a",
+                    "secondary-container": "#ffc38b",
+                    "background": "#f4fafd",
+                    "on-surface": "#161d1f",
+                    "tertiary-fixed": "#e3dfff",
+                    "on-tertiary": "#ffffff",
+                    "tertiary-container": "#b3adff",
+                    "secondary-fixed": "#ffdcbf",
+                    "primary-container": "#ff9f43",
+                    "inverse-on-surface": "#ebf2f4",
+                    "on-tertiary-fixed-variant": "#413996",
+                    "inverse-surface": "#2b3234",
+                    "surface-container-high": "#e2e9ec",
+                    "on-secondary": "#ffffff",
+                    "inverse-primary": "#ffb77a",
+                    "on-tertiary-container": "#423996",
+                    "on-error-container": "#93000a",
+                    "on-tertiary-fixed": "#140067",
+                    "error": "#ba1a1a",
+                    "on-primary-container": "#6d3a00",
+                    "surface-container-lowest": "#ffffff",
+                    "on-secondary-container": "#7a4e21",
+                    "on-primary-fixed": "#2e1500",
+                    "surface-container-highest": "#dde4e6",
+                    "surface": "#f4fafd",
+                    "outline-variant": "#dac2b1",
+                    "primary-fixed": "#ffdcc2",
+                    "surface-bright": "#f4fafd",
+                    "secondary-fixed-dim": "#f6bb83",
+                    "surface-container-low": "#eef5f7",
+                    "on-secondary-fixed-variant": "#663e11",
+                    "primary": "#8f4e00",
+                    "on-secondary-fixed": "#2d1600",
+                    "tertiary-fixed-dim": "#c5c0ff",
+                    "outline": "#877365",
+                    "tertiary": "#5952af",
+                    "surface-tint": "#8f4e00"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "sm": "16px",
+                    "margin-mobile": "20px",
+                    "xl": "48px",
+                    "gutter": "16px",
+                    "md": "24px",
+                    "base": "4px",
+                    "xs": "8px",
+                    "lg": "32px"
+            },
+            "fontFamily": {
+                    "label-md": ["Be Vietnam Pro"],
+                    "headline-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Be Vietnam Pro"],
+                    "body-lg": ["Be Vietnam Pro"],
+                    "label-sm": ["Be Vietnam Pro"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "headline-lg": ["Plus Jakarta Sans"]
+            },
+            "fontSize": {
+                    "label-md": ["14px", {"lineHeight": "20px", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["28px", {"lineHeight": "36px", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        body {
+            background-color: #f4fafd;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .mic-glow {
+            box-shadow: 0 0 30px rgba(255, 159, 67, 0.4);
+        }
+        .active-bounce {
+            animation: bounce-short 0.5s ease-in-out;
+        }
+        @keyframes bounce-short {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(0.92); }
+        }
+        .cat-float {
+            animation: float 4s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .message-bubble-tail {
+            position: relative;
+        }
+        .message-bubble-tail::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: 24px;
+            border-left: 10px solid transparent;
+            border-right: 10px solid transparent;
+            border-bottom: 12px solid white;
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-on-surface">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 bg-background dark:bg-background h-16">
+<div class="flex justify-between items-center w-full px-margin-mobile h-full max-w-7xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-2xl">pets</span>
+<h1 class="font-headline-md text-headline-md font-bold text-primary dark:text-inverse-primary">猫语翻译器</h1>
+</div>
+<button class="hover:opacity-80 transition-opacity p-2">
+<span class="material-symbols-outlined text-on-surface-variant">settings</span>
+</button>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="flex-grow pt-24 pb-32 px-margin-mobile flex flex-col items-center justify-center relative overflow-hidden">
+<!-- Decorative Background Elements -->
+<div class="absolute top-20 right-[-40px] opacity-10 pointer-events-none">
+<span class="material-symbols-outlined text-[180px] text-primary" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<!-- Curios Cat Illustration Section -->
+<div class="w-full flex flex-col items-center mb-12 cat-float">
+<div class="relative w-64 h-64 bg-secondary-container/30 rounded-full flex items-center justify-center">
+<img class="w-56 h-56 object-contain z-10" data-alt="A clean, 2D flat vector illustration of a cute ginger cat looking curiously downward at the user. The art style is minimalist with soft rounded lines and a warm pastel color palette, primarily cream and soft orange. The cat has large, friendly eyes and tiny pink paws, set against a soft, bright cream-colored background in a modern light-mode interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxvD52ueZbCdq7drKsEh8guDvnxmaEZb4j-11IOS7qCsHVRlEDfA2Ny-l0byxA2NH8rDWfSQPIRDz_DrBnIXZETdMFW8xIqDCQBVHirdScZzSfOnZxV5QvUMIuP7C3K6PQe8fzoK1J0OkFBAxhY6bskgpCWrqMqEv1aZqO5dl6jTB5xukW0MuazZxnZm6AqrQ5x-OaDv4eLkcKOPi67PP5FeU_Pf1hQPDccWzmjvIvSTlsy_Q2e5jM"/>
+<div class="absolute inset-0 border-4 border-dashed border-primary/20 rounded-full animate-[spin_20s_linear_infinite]"></div>
+</div>
+</div>
+<!-- Result/Hint Zone -->
+<div class="w-full max-w-md mb-xl">
+<div class="bg-surface-container-lowest p-md rounded-lg shadow-sm border border-outline-variant/30 message-bubble-tail relative">
+<p class="font-body-md text-body-md text-on-surface-variant text-center">
+                    主子现在是什么心情？录下它的声音试试看吧！
+                </p>
+</div>
+</div>
+<!-- Input Zone -->
+<div class="w-full max-w-md flex flex-col items-center space-y-lg">
+<!-- Voice Button Container -->
+<div class="relative group">
+<div class="absolute inset-0 bg-primary-container rounded-full blur-2xl opacity-20 group-hover:opacity-40 transition-opacity"></div>
+<button class="relative w-40 h-40 bg-primary-container text-on-primary-container rounded-full flex flex-col items-center justify-center mic-glow transition-transform active:scale-90 duration-200" id="recordBtn">
+<span class="material-symbols-outlined text-6xl mb-1" style="font-variation-settings: 'FILL' 1;">mic</span>
+<span class="font-label-md text-label-md">长按翻译</span>
+</button>
+</div>
+<!-- Text Input Field -->
+<div class="w-full relative">
+<input class="w-full h-16 bg-surface-container-lowest border-2 border-primary/10 rounded-xl px-md font-body-md text-body-md focus:outline-none focus:border-primary-container transition-all shadow-inner placeholder:text-outline" placeholder="输入你想对小猫说的话..." type="text"/>
+<button class="absolute right-3 top-3 w-10 h-10 bg-primary text-on-primary rounded-lg flex items-center justify-center hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-xl">send</span>
+</button>
+</div>
+<!-- Mood Chips -->
+<div class="flex flex-wrap justify-center gap-xs">
+<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full font-label-sm text-label-sm border border-tertiary/20">想吃饭 🍖</span>
+<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full font-label-sm text-label-sm border border-tertiary/20">想玩耍 🎾</span>
+<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full font-label-sm text-label-sm border border-tertiary/20">不爽 💢</span>
+<span class="px-4 py-2 bg-tertiary-container text-on-tertiary-container rounded-full font-label-sm text-label-sm border border-tertiary/20">打招呼 👋</span>
+</div>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 bg-surface-container-lowest dark:bg-surface-container-lowest flex justify-around items-center px-sm pb-6 pt-2 shadow-[0_-2px_10px_rgba(0,0,0,0.05)] rounded-t-lg">
+<!-- Home Active -->
+<a class="flex flex-col items-center justify-center bg-primary-container dark:bg-primary-container text-on-primary-container rounded-xl px-4 py-1 animate-bounce-short scale-110 transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-sm text-label-sm-mobile">首页</span>
+</a>
+<!-- Library Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">reorder</span>
+<span class="font-label-sm text-label-sm-mobile">词库</span>
+</a>
+<!-- Profile Inactive -->
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-on-surface-variant px-4 py-1 hover:bg-surface-variant rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-sm text-label-sm-mobile">我的</span>
+</a>
+</nav>
+<script>
+        // Micro-interaction for recording button
+        const recordBtn = document.getElementById('recordBtn');
+        let isRecording = false;
+
+        recordBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            isRecording = true;
+            recordBtn.classList.add('scale-110', 'bg-primary');
+            recordBtn.querySelector('span:last-child').innerText = '正在录音...';
+            // Trigger haptic feedback if available
+            if (window.navigator.vibrate) window.navigator.vibrate(50);
+        });
+
+        recordBtn.addEventListener('touchend', (e) => {
+            e.preventDefault();
+            isRecording = false;
+            recordBtn.classList.remove('scale-110', 'bg-primary');
+            recordBtn.querySelector('span:last-child').innerText = '长按翻译';
+        });
+
+        // Desktop fallback for testing
+        recordBtn.addEventListener('mousedown', () => {
+            recordBtn.classList.add('scale-110', 'bg-primary');
+        });
+        recordBtn.addEventListener('mouseup', () => {
+            recordBtn.classList.remove('scale-110', 'bg-primary');
+        });
+    </script>
+</body></html>

@@ -1,0 +1,52 @@
+<view class="page library">
+  <view class="status-spacer" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="topbar">
+    <view class="topbar-left">
+      <text class="topbar-icon">🐾</text>
+      <text class="topbar-title">猫语库</text>
+    </view>
+    <view class="topbar-action">🔍</view>
+  </view>
+
+  <view class="section">
+    <text class="section-title">猫咪情绪</text>
+    <view class="mood-row">
+      <view
+        wx:for="{{moods}}"
+        wx:key="*this"
+        class="chip {{activeMood === item ? 'chip-active' : 'chip-muted'}} btn-press"
+        data-mood="{{item}}"
+        bindtap="onMoodTap"
+      >
+        <text wx:if="{{item === 'Happy'}}">😊 </text>{{item}}
+      </view>
+    </view>
+  </view>
+
+  <view class="sound-list">
+    <view class="sound-card card btn-press" wx:for="{{filtered}}" wx:key="id">
+      <view class="sound-left">
+        <view class="sound-icon tone-{{item.tone}}">{{item.icon}}</view>
+        <view>
+          <text class="sound-title">{{item.title}}</text>
+          <text class="sound-en">{{item.en}}</text>
+        </view>
+      </view>
+      <view
+        class="play-btn btn-press"
+        data-id="{{item.id}}"
+        bindtap="onPlay"
+      >{{playingId === item.id ? '❚❚' : '▶'}}</view>
+    </view>
+  </view>
+
+  <view class="promo card">
+    <view class="promo-text">
+      <text class="promo-title">真实猫叫已接入</text>
+      <text class="promo-desc">词库音频来自 CatMeows 科研数据集（按情境标注的真实喵声）。也可以录入你家主子的声音。</text>
+      <view class="promo-btn btn-press" bindtap="onStartLearn">立即开始</view>
+    </view>
+    <text class="promo-cat">🎧🐱</text>
+  </view>
+</view>

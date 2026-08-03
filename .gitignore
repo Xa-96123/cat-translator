@@ -1,0 +1,11 @@
+node_modules/
+miniprogram_npm/
+.DS_Store
+Thumbs.db
+*.log
+project.private.config.json
+.idea/
+.vscode/
+.preview-cache/
+*.tmp
+

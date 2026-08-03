@@ -1,0 +1,82 @@
+<view class="page profile">
+  <view class="status-spacer" style="height: {{statusBarHeight}}px;"></view>
+
+  <view class="topbar">
+    <view class="topbar-left">
+      <text class="topbar-icon">🐾</text>
+      <text class="topbar-title">猫语翻译器</text>
+    </view>
+    <view class="topbar-action" data-name="设置" bindtap="onMenu">⚙️</view>
+  </view>
+
+  <view class="user-card card">
+    <text class="user-paw">🐾</text>
+    <view class="avatar">😺</view>
+    <view class="user-meta">
+      <text class="user-name">{{userName}}</text>
+      <view class="user-tags">
+        <text class="chip level">Cat Expert</text>
+        <text class="user-id">ID: {{userId}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="history-head">
+    <text class="section-title">翻译历史</text>
+    <text class="more" bindtap="onMore">查看更多</text>
+  </view>
+
+  <view class="history-list">
+    <view class="history-card card" wx:for="{{history}}" wx:key="id">
+      <view class="history-top">
+        <view class="time-row">
+          <text>🕒</text>
+          <text class="time-text">{{item.timeText}}</text>
+        </view>
+        <text class="chip chip-tertiary">{{item.tag}}</text>
+      </view>
+      <view class="history-body">
+        <view class="mic-badge">🎙️</view>
+        <view class="history-bubble">
+          <text class="meow">"{{item.meow}}"</text>
+          <text class="zh">“{{item.zh}}”</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu card">
+    <view class="menu-item btn-press" data-name="声音设置" bindtap="onMenu">
+      <view class="menu-left">
+        <view class="menu-icon">🔊</view>
+        <text>声音设置</text>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="menu-item btn-press" data-name="关于我们" bindtap="onMenu">
+      <view class="menu-left">
+        <view class="menu-icon">ℹ️</view>
+        <text>关于我们</text>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+    <view class="menu-item btn-press" data-name="反馈" bindtap="onMenu">
+      <view class="menu-left">
+        <view class="menu-icon">💬</view>
+        <text>反馈</text>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <view class="stats">
+    <view class="stat orange">
+      <text class="stat-num">{{count}}</text>
+      <text class="stat-label">翻译次数</text>
+    </view>
+    <view class="stat purple">
+      <text class="stat-num">{{streak}} 天</text>
+      <text class="stat-label">连续打卡</text>
+    </view>
+  </view>
+</view>
